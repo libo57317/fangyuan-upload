@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>房源上传</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6f8;color:#222}
+main{max-width:560px;margin:0 auto;padding:24px 16px 40px}h1{font-size:24px;margin:8px 0 20px}
+form{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+label{display:block;font-weight:600;margin:16px 0 8px}label:first-child{margin-top:0}
+input[type=text]{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+input[type=file]{width:100%;font-size:16px;padding:8px 0}
+button{width:100%;margin-top:24px;padding:14px;border:0;border-radius:8px;background:#1677ff;color:#fff;font-size:17px;font-weight:600}
+p{color:#666;font-size:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+<h1>房源上传</h1>
+<form action="https://formsubmit.co/libo57317@gmail.com" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="_subject" value="新的房源上传">
+<input type="hidden" name="_template" value="table">
+<label for="xiaoqu">小区</label>
+<input id="xiaoqu" type="text" name="小区" required placeholder="请输入小区名称">
+<label for="huxing">户型</label>
+<input id="huxing" type="text" name="户型" required placeholder="例如：2室1厅1卫">
+<label for="zujin">租金</label>
+<input id="zujin" type="text" name="租金" required placeholder="例如：3000元/月">
+<label for="files">照片 / 视频</label>
+<input id="files" type="file" name="attachment" accept="image/*,video/*" multiple>
+<button type="submit">提交</button>
+<p>提交后信息和文件将发送到接收邮箱。</p>
+</form>
+</main>
+</body>
+</html>
