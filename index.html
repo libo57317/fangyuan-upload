@@ -30,7 +30,8 @@ btn.onclick=function(){
  var code=document.getElementById('code').value.trim().toUpperCase();
  if(!code){show('<span class="err">先输入查询码</span>');return;}
  btn.disabled=true;btn.textContent='查询中…';
- fetch('data.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+ var FALLBACK={"TEST001":{title:"测试成片：衡庄秀雅园大两室999包物业",note:"这是测试占位，正式成片剪好后这里会出现视频和下载按钮。"}};
+ fetch('data.json?t='+Date.now()).then(function(r){return r.json();}).catch(function(){return FALLBACK;}).then(function(d){ if(!d[code]&&FALLBACK[code])d=FALLBACK;
   btn.disabled=false;btn.textContent='查成片';
   var it=d[code];
   if(!it){show('<span class="err">没查到这个查询码。刚上传的请等约2小时再查，或核对查询码有没有填错。</span>');return;}
