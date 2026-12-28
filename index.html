@@ -6,13 +6,14 @@
 <title>房源上传</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6f8;color:#222}
-main{max-width:640px;margin:0 auto;padding:24px 16px 40px}h1{font-size:24px;margin:8px 0 20px}
+main{max-width:640px;margin:0 auto;padding:24px 16px 40px}h1{font-size:24px;margin:8px 0 12px}
+.notice{background:#fff7e6;border:1px solid #ffd591;color:#7a4b00;border-radius:8px;padding:12px 14px;margin:0 0 16px;font-size:15px;line-height:1.6;font-weight:600}
 form{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 label{display:block;font-weight:600;margin:16px 0 8px}label:first-of-type{margin-top:0}
 input[type=text]{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px}
 input.invalid{border-color:#d93025;outline:1px solid #d93025}
 .err{display:none;color:#d93025;font-size:14px;margin-top:6px}.err.show{display:block}
-#success{display:none;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;border-radius:8px;padding:14px;margin-bottom:16px;font-weight:600}
+#success{display:none;background:#e6f4ea;color:#137333;border:1px solid #a8dab5;border-radius:8px;padding:14px;margin-bottom:16px;font-weight:600;line-height:1.6}
 #success.show{display:block}
 #addBtn{width:100%;padding:14px;border:2px dashed #1677ff;border-radius:8px;background:#eef5ff;color:#1677ff;font-size:16px;font-weight:600;cursor:pointer}
 #count{margin:12px 0 0;font-weight:600}
@@ -30,8 +31,9 @@ p{color:#666;font-size:14px;line-height:1.6}
 <body>
 <main>
 <h1>房源上传</h1>
-<div id="success">提交成功！信息和文件已发送，请勿重复提交。如需再传一套房源，可继续填写下方表单。</div>
-<form id="form"  novalidate action="https://formsubmit.co/libo57317@gmail.com" method="POST" enctype="multipart/form-data">
+<div class="notice">预计等待时长：提交后约 2 小时内剪辑好（工作时间），通过微信回传成片下载链接。</div>
+<div id="success">提交成功！信息和文件已发送，请勿重复提交。预计约 2 小时内剪辑好（工作时间），将通过微信回传成片下载链接。如需再传一套房源，可继续填写下方表单。</div>
+<form id="form" novalidate action="https://formsubmit.co/libo57317@gmail.com" method="POST" enctype="multipart/form-data">
 <input type="hidden" name="_subject" value="新的房源上传">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
@@ -45,6 +47,9 @@ p{color:#666;font-size:14px;line-height:1.6}
 <label for="zujin">租金 *</label>
 <input id="zujin" type="text" name="租金" required placeholder="例如：3000元/月">
 <div class="err" id="err-zujin">请填写租金</div>
+<label for="wechat">回传方式（微信号）*</label>
+<input id="wechat" type="text" name="回传方式（微信号）" required placeholder="剪辑好通过微信回传成片下载链接">
+<div class="err" id="err-wechat">请填写微信号，成片将通过微信回传</div>
 <label>照片 / 视频</label>
 <input id="files" type="file" name="attachment" accept="image/*,video/*" multiple style="display:none">
 <button type="button" id="addBtn">选择照片 / 视频</button>
@@ -92,7 +97,7 @@ input.onchange=function(){
 render();
 document.getElementById('form').addEventListener('submit',function(e){
   var firstBad=null;
-  ['xiaoqu','huxing','zujin'].forEach(function(id){
+  ['xiaoqu','huxing','zujin','wechat'].forEach(function(id){
     var el=document.getElementById(id),err=document.getElementById('err-'+id);
     var bad=!el.value.trim();
     el.classList.toggle('invalid',bad);err.classList.toggle('show',bad);
@@ -109,7 +114,7 @@ document.getElementById('form').addEventListener('submit',function(e){
   document.getElementById('status').classList.add('show');
   setTimeout(function(){btn.disabled=false;btn.textContent='提交';document.getElementById('status').classList.remove('show');},20000);
 });
-['xiaoqu','huxing','zujin'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){this.classList.remove('invalid');document.getElementById('err-'+id).classList.remove('show');});});
+['xiaoqu','huxing','zujin','wechat'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){this.classList.remove('invalid');document.getElementById('err-'+id).classList.remove('show');});});
 </script>
 </body>
 </html>
